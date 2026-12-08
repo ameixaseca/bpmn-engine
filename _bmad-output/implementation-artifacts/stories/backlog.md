@@ -1,0 +1,221 @@
+# Proposed story backlog
+
+Status: Pending Approval. These are candidate vertical slices, not approved scope or sprint assignments. FR references are from PRD. All depend on relevant ADR and semantic approvals; no implementation authorized.
+
+## E01 — Definitions and Modeler
+
+### E01-S01 — Create, import, edit and validate BPMN
+
+Requirements: FR-001–FR-004.
+
+Acceptance: Supported model round trips; invalid/unsupported constructs diagnosed.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+### E01-S02 — Publish and browse immutable versions
+
+Requirements: FR-005–FR-006.
+
+Acceptance: Valid publication creates tenant-scoped version; invalid publication creates none.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+### E01-S03 — Compatibility and lifecycle
+
+Requirements: FR-043–FR-044.
+
+Acceptance: Document support and disable new starts without altering active instances.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+## E02 — Core execution
+
+### E02-S01 — Start and execute sequential process
+
+Requirements: FR-007–FR-009.
+
+Acceptance: Instance pinned to version; completion only when no active work.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+### E02-S02 — Conditional and parallel routing
+
+Requirements: FR-010–FR-011.
+
+Acceptance: Correct selection and join; duplicate arrivals do not advance twice.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+### E02-S03 — Variables and expressions
+
+Requirements: FR-017–FR-018.
+
+Acceptance: Documented scope and safe evaluation; invalid values rejected.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+### E02-S04 — Cancellation and recovery
+
+Requirements: FR-025–FR-026.
+
+Acceptance: Late commands cannot revive cancelled instance; confirmed state survives declared failure.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+## E03 — Workers
+
+### E03-S01 — Create and activate jobs
+
+Requirements: FR-012–FR-013.
+
+Acceptance: Durable job linked to occurrence; authorized lease.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+### E03-S02 — Complete, fail and recover jobs
+
+Requirements: FR-014–FR-016.
+
+Acceptance: Atomic progression, retry and stale lease rejection.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+### E03-S03 — Integration contract and candidate SDK
+
+Requirements: FR-040–FR-041.
+
+Acceptance: Versioned contracts and example worker; SDK priority pending.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+## E04 — Events
+
+### E04-S01 — Message correlation and starts
+
+Requirements: FR-019–FR-021.
+
+Acceptance: Durable subscriptions and documented deduplication/cardinality.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+### E04-S02 — Timers and boundaries
+
+Requirements: FR-022–FR-023.
+
+Acceptance: Recover overdue timers; race preserves invariants.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+### E04-S03 — BPMN errors
+
+Requirements: FR-024.
+
+Acceptance: Matching and unhandled errors follow approved semantics.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+## E05 — Operations
+
+### E05-S01 — Search and inspect instances
+
+Requirements: FR-027–FR-029.
+
+Acceptance: Tenant-scoped filters, diagram, history and authorized variables.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+### E05-S02 — Incident resolution and audit
+
+Requirements: FR-030–FR-032.
+
+Acceptance: Authorized retry and recorded actor/action/outcome.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+## E06 — Security
+
+### E06-S01 — Tenant identity and permissions
+
+Requirements: FR-033–FR-035.
+
+Acceptance: Cross-tenant negative tests; server-side authorization.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+### E06-S02 — Resource limits
+
+Requirements: FR-036.
+
+Acceptance: Explicit overload response and bounded consumption.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+## E07 — Deployment
+
+### E07-S01 — Operational telemetry
+
+Requirements: FR-037.
+
+Acceptance: Metrics and health distinguish dependency failures.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+### E07-S02 — Install and restore
+
+Requirements: FR-038–FR-039.
+
+Acceptance: Clean install example and verified backup/restore.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+## E08 — Performance
+
+### E08-S01 — Benchmark harness
+
+Requirements: FR-042.
+
+Acceptance: Reproduce BM-001–010 with documented conditions and results.
+
+Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
+
+Status: Pending Approval; estimate TBD.
+
+Cross-cutting: NFR-001–020 and INV-001–012 must be traced to verification cases during refinement. Performance targets remain TBD.
