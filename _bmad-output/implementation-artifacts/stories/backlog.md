@@ -1,6 +1,6 @@
 # Proposed story backlog
 
-Status: Pending Approval. These are candidate vertical slices, not approved scope or sprint assignments. FR references are from PRD. All depend on relevant ADR and semantic approvals; no implementation authorized.
+Status: Pending Approval. These are candidate vertical slices within approved ADR-034 scope, not approved story details or sprint assignments. FR references are from PRD. All depend on relevant ADR and semantic approvals; no implementation authorized.
 
 ## E01 — Definitions and Modeler
 
@@ -60,7 +60,7 @@ Status: Pending Approval; estimate TBD.
 
 Requirements: FR-017–FR-018.
 
-Acceptance: Documented scope and safe evaluation; invalid values rejected.
+Acceptance: Isolated scopes, explicit mappings, incremental FEEL, static and optimistic per-variable conflicts; invalid values rejected.
 
 Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
 
@@ -92,17 +92,17 @@ Status: Pending Approval; estimate TBD.
 
 Requirements: FR-014–FR-016.
 
-Acceptance: Atomic progression, retry and stale lease rejection.
+Acceptance: Atomic progression when mappings succeed; preserve result and incident on conflicts; retry and stale lease rejection.
 
 Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
 
 Status: Pending Approval; estimate TBD.
 
-### E03-S03 — Integration contract and candidate SDK
+### E03-S03 — Integration contracts and mandatory .NET SDK
 
 Requirements: FR-040–FR-041.
 
-Acceptance: Versioned contracts and example worker; SDK priority pending.
+Acceptance: Versioned contracts and example worker; SDK mandatory.
 
 Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
 
@@ -114,7 +114,7 @@ Status: Pending Approval; estimate TBD.
 
 Requirements: FR-019–FR-021.
 
-Acceptance: Durable subscriptions and documented deduplication/cardinality.
+Acceptance: Strict correlation, persistent TTL buffer and mandatory MessageId/dedup retention.
 
 Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
 
@@ -168,7 +168,7 @@ Status: Pending Approval; estimate TBD.
 
 Requirements: FR-033–FR-035.
 
-Acceptance: Cross-tenant negative tests; server-side authorization.
+Acceptance: Cross-tenant negative tests; shared schema/composite keys/RLS, external OIDC and internal RBAC/resource scoping.
 
 Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
 
@@ -178,7 +178,7 @@ Status: Pending Approval; estimate TBD.
 
 Requirements: FR-036.
 
-Acceptance: Explicit overload response and bounded consumption.
+Acceptance: Hierarchical quotas, Token Bucket, work-conserving WRR, hybrid counters, adaptive backpressure.
 
 Dependencies: approved PRD, relevant ADRs and semantic specification; identify concrete dependencies during refinement.
 
@@ -218,4 +218,7 @@ Dependencies: approved PRD, relevant ADRs and semantic specification; identify c
 
 Status: Pending Approval; estimate TBD.
 
-Cross-cutting: NFR-001–020 and INV-001–012 must be traced to verification cases during refinement. Performance targets remain TBD.
+Cross-cutting: NFR-001–020 and INV-001–012 must be traced to verification cases during refinement. Preliminary 1k/5k/10k transitions/s; binding targets after POCs.
+
+## Candidate refinement and dependencies (not approved stories)
+E01-S02 depends on E01-S01 and E06-S01; E02-S01 depends on E01-S02 and persistence POC; E02-S02/S03 depend on core semantics; E03-S01/S02 depend on core and lease semantics; E04 depends on core and durable indexes; E05 depends on asynchronous projections and authorization; E07 and E08 span all slices. Candidate additions: E06-S03 retention/legal hold (NFR-019, ADR-027); E07-S03 upgrade/compatibility (NFR-017, ADR-033); E05-S03 variable conflict intervention (FR-017/031, ADR-025). All acceptance details, estimates and dependencies require review. No sprint assigned.
