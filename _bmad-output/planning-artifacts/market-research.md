@@ -5,9 +5,9 @@ Camunda 8: BPMN distribuído e ferramentas operacionais, restrições de licenç
 ## Posicionamento
 BPMN nativo, motor .NET aberto, benchmarks reproduzíveis, eficiência, instalação simples, experiência integrada. Desempenho superior ainda não demonstrado.
 ## Licenciamento
-Apache 2.0 recomendado pela adoção corporativa e concessão expressa de patentes; MIT e AGPL 3.0 alternativas. Nenhuma decisão aprovada. Licenças open source não impedem SaaS concorrente.
+Apache 2.0 aprovado (ADR-013); governança BDFL (ADR-018). MIT e AGPL foram alternativas históricas. Licenças open source não impedem SaaS concorrente.
 ## Distribuição e sustentabilidade
-Self-hosted aberto e SaaS gerenciado; hipóteses de receita: capacidade, volume, suporte, SLA, ambientes dedicados. SDK .NET, contratos independentes de linguagem, exemplos e matriz BPMN pública.
+Self-hosted aberto primeiro, SaaS gerenciado depois (ADR-019); hipóteses de receita: capacidade, volume, suporte, SLA, ambientes dedicados. SDK .NET, contratos independentes de linguagem, exemplos e matriz BPMN pública.
 ## Validação
 Entrevistar potenciais usuários, testar modelos reais, avaliar adoção, custo e disposição de pagamento. Riscos: concorrentes maduros, ausência de comunidade e benchmarks, cobertura BPMN limitada e manutenção.
 ## Referências
@@ -18,3 +18,6 @@ https://github.com/conductor-oss/conductor
 https://www.apache.org/licenses/LICENSE-2.0
 ## Limitações
 Sem entrevistas, dimensionamento de mercado, auditoria jurídica ou benchmarks.
+
+## Reconciliation note — 2026-12-09
+Strategic decisions are accepted in [ADR register](../decisions/adr-register.md). Unapproved detailed designs remain candidates; see [open decisions](open-decisions.md). No implementation authorized.
