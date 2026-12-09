@@ -1,7 +1,7 @@
 # Product Requirements Document — bpmn-engine
 
-- Version: 0.1.0
-- Status: Draft — Product Owner validation required
+- Version: 0.2.0
+- Status: Reconciled strategic baseline — detailed requirements pending Product Owner review
 - BMAD role: John / Product Manager
 - Date: 2026-12-08
 - Sources: [Product Brief](product-brief.md), [Domain Research](domain-research.md), [Market Research](market-research.md), [Technical Research](technical-research.md)
@@ -27,12 +27,12 @@ Performance, scalability and resource efficiency are product goals, not demonstr
 
 Approved: own .NET engine, React, BPMN standard without Camunda API compatibility, levels 1 and 2, single active engine node initially, logical multi-tenancy from MVP, balanced throughput/latency/efficiency. SaaS and self-hosted are product distribution goals.
 
-M0 (proposed): engine feasibility, semantics, fault injection and benchmark baseline.
+M0 (approved milestone): engine feasibility, semantics, fault injection and benchmark baseline.
 M1 (MVP): integrated engine, modeler, operational interface, worker integration and self-hosted distribution.
-M2 (proposed): optimize bottlenecks and evolve distributed execution.
-M3 (proposed): managed SaaS, operational automation and stronger availability.
+M2 (approved milestone): optimize bottlenecks and evolve distributed execution.
+M3 (approved milestone): managed SaaS, operational automation and stronger availability.
 
-Excluded from MVP: DMN, human task management, embedded subprocesses, call activities, multi-instance, inclusive/event-based gateways, compensation, process mining, connector marketplace, multi-region, engine HA, migration of running instances and Camunda API compatibility. Commercial SaaS launch after M1 is a proposal requiring approval.
+Excluded from MVP: DMN, human task management, embedded subprocesses, call activities, multi-instance, inclusive/event-based gateways, compensation, process mining, connector marketplace, multi-region, engine HA, migration of running instances and Camunda API compatibility. Commercial SaaS follows self-hosted MVP (ADR-019/034).
 
 ## 4. User journeys
 
@@ -62,16 +62,16 @@ All requirements below are MVP candidates unless explicitly marked later. Accept
 | FR-011 | M | Execute parallel gateways | Fork creates required paths and join waits for required arrivals; duplicate commands cannot release join twice. |
 | FR-012 | M | Create external jobs | Reaching service task creates durable work tied to tenant, instance and element occurrence. |
 | FR-013 | M | Activate jobs | Authorized workers request eligible jobs by type and capacity and receive a time-limited activation identity. |
-| FR-014 | M | Complete jobs | Valid active lease completes work and applies variables atomically with progression; duplicate completion cannot progress twice. |
+| FR-014 | M | Complete jobs | Valid activation records result and applies mappings atomically with progression when conflict-free; unresolved conflicts preserve result and create incident; duplicate completion cannot progress twice. |
 | FR-015 | M | Fail and retry jobs | Worker reports failure; retry policy controls eligibility and exhausted work creates an incident. |
 | FR-016 | M | Recover expired leases | Expired work becomes eligible under documented policy; stale activation cannot overwrite a newer activation. |
-| FR-017 | M | Manage variables | Supported JSON-compatible values are readable/writable under documented scope and conflict semantics; invalid payloads are rejected. |
+| FR-017 | M | Manage variables | Completely isolated scopes, explicit input/output mappings, granular events, static and optimistic per-variable conflict detection; preserve activity result and create incident on unresolved conflict. |
 | FR-018 | M | Evaluate expressions | Conditions use a documented safe expression subset; evaluation errors are observable and no arbitrary host code executes. |
 | FR-019 | M | Wait for messages | Intermediate message catch creates a durable subscription; eligible correlation advances it according to documented rules. |
 | FR-020 | M | Start by message | Eligible message start event creates a versioned instance under documented correlation and deduplication rules. |
-| FR-021 | M | Publish messages | Authorized publishers provide name, correlation information and payload; consumption and duplicate behavior are documented. |
+| FR-021 | M | Publish messages | Authorized publishers provide name, business correlation key, mandatory MessageId and payload; strict single eligible subscription, persistent TTL buffer and dedup retention. |
 | FR-022 | M | Execute intermediate timers | Persisted timer advances waiting path when due, including after restart, without duplicate progression. |
-| FR-023 | M | Execute boundary timers | Supported interrupting/non-interrupting behavior follows declared subset; races with job completion preserve invariants. |
+| FR-023 | M | Execute boundary timers | Interrupting boundary behavior follows declared subset; non-interrupting support remains unresolved; races with job completion preserve invariants. |
 | FR-024 | M | Handle BPMN errors | Error end and matching error boundary follow documented scope and propagation; unhandled errors are observable. |
 | FR-025 | M | Cancel instances | Authorized cancellation stops eligible active work, timers and subscriptions; late completions cannot revive cancelled execution. |
 | FR-026 | M | Recover execution | Restart resumes durable pending work without losing confirmed transitions within stated storage failure model. |
@@ -89,7 +89,7 @@ All requirements below are MVP candidates unless explicitly marked later. Accept
 | FR-038 | M | Install self-hosted | Documented installation starts a working platform and example workflow in a clean supported environment. |
 | FR-039 | M | Backup and restore | Document and test backup/restore of durable state and definitions within declared recovery guarantees. |
 | FR-040 | M | Provide public integration contracts | Document versioned operations, errors, authentication, idempotency and worker lifecycle independently of implementation language. |
-| FR-041 | S | Provide .NET worker SDK | Example worker can acquire, complete and fail jobs with configurable concurrency and cancellation. |
+| FR-041 | M | Provide .NET worker SDK | Example worker can acquire, complete and fail jobs with configurable concurrency and cancellation. |
 | FR-042 | S | Publish benchmark harness | Users can reproduce documented benchmark scenarios with configuration and results. |
 | FR-043 | M | Document compatibility | Public matrix distinguishes supported, restricted and unsupported BPMN constructs. |
 | FR-044 | M | Manage definition lifecycle | Prevent new starts on disabled definitions under documented rules without invalidating active instances. |
@@ -106,11 +106,11 @@ All requirements below are MVP candidates unless explicitly marked later. Accept
 | 2 | Intermediate Timer Catch Event, Timer Boundary Event | 022–023 |
 | 2 | Error End Event, Error Boundary Event | 024 |
 
-Detailed restrictions for timer cycles, interrupting boundaries, error scopes, gateway loops, correlation cardinality, message buffering, variable merges and expression syntax are open. Any restriction must be visible at publication and documented; scope reductions require PO approval. BPMN 2.0.2 is the normative reference; extensions must use documented namespaces.
+Detailed restrictions for timer cycles, interrupting boundaries, error scopes, gateway loops, message start routing, TTL defaults, mapping conflict resolution and expression syntax are open. Any restriction must be visible at publication and documented; scope reductions require PO approval. BPMN 2.0.2 is the normative reference; extensions must use documented namespaces.
 
 ## 7. Non-functional requirements
 
-Numerical performance/SLO targets remain TBD because no workload, hardware budget or benchmark baseline has been approved. The measurement obligations below are acceptance gates, not invented capacity promises.
+Reference hardware is 8 vCPU, 32 GB RAM, NVMe, Linux, shared by Engine and PostgreSQL. Preliminary 1,000/5,000/10,000 durable transitions/s targets are approved hypotheses; mandatory SLOs await POCs. The measurement obligations below are acceptance gates, not invented capacity promises.
 
 | ID | Requirement | Verification |
 |---|---|---|
@@ -137,7 +137,7 @@ Numerical performance/SLO targets remain TBD because no workload, hardware budge
 
 ## 8. Execution guarantees
 
-Domain invariants INV-001–012 apply. Proposed at-least-once delivery of external jobs; exactly-once external business effects are not promised. State progression must be idempotent. No global ordering guarantee; define ordering within execution contexts. External work must not hold engine database transactions open. Confirmed durable state is recoverable only within the documented storage and failure assumptions. Async acceptance and completion acknowledgment must be distinguished.
+Domain invariants INV-001–012 apply. Approved at-least-once delivery of external jobs; exactly-once external business effects are not promised. State progression must be idempotent. No global ordering guarantee; define ordering within execution contexts. External work must not hold engine database transactions open. Confirmed durable state is recoverable only within the documented storage and failure assumptions. Command success follows durable event commit; operational projections are asynchronous.
 
 ## 9. Security and data
 
@@ -169,7 +169,7 @@ Candidate epic groups (not decomposed stories): E1 definition/modeling; E2 core 
 - Storage contention/history growth: benchmarks, retention and query limits.
 - Tenant leaks: defense in depth and adversarial integration tests.
 - Premature distribution: single-node MVP, explicit boundaries and evidence-driven evolution.
-- License compatibility: dependency review before release; Apache 2.0 is only a recommendation.
+- License compatibility: dependency review before release; Apache 2.0 is approved.
 - Market uncertainty: validate real workflows and adoption with potential users.
 
 ## 13. MVP release gates
@@ -184,10 +184,22 @@ Candidate epic groups (not decomposed stories): E1 definition/modeling; E2 core 
 
 ## 14. Open decisions
 
-OD-001 license and governance; OD-002 SaaS timing and commercial model; OD-003 persistence/database; OD-004 concurrency architecture; OD-005 REST/gRPC; OD-006 expression language; OD-007 modeler library; OD-008 infrastructure; OD-009 POC sequencing; OD-010 message buffering/correlation/deduplication; OD-011 retry and lease policy; OD-012 variable scopes/merges; OD-013 timer/error semantics; OD-014 workload and measurable SLOs; OD-015 retention, roles and quotas; OD-016 API/versioning and upgrade policy.
-
-Technical Research recommendations (PostgreSQL, hybrid persistence, modular monolith, execution lanes, FEEL, bpmn-js, REST/gRPC, Docker Compose, Apache 2.0) are not approved by this PRD. SDK, accessibility target, phase ordering and proposed priorities also require validation.
+All 35 strategic ADRs are accepted. See [open decisions](open-decisions.md) for unresolved details. Existing FR/NFR IDs and candidate acceptance criteria are preserved; detailed additions require PO review.
 
 ## 15. BMAD handoff
 
 Next: validate PRD with PO; UX specification for Modeler/Operate; architecture and ADRs; engine semantic specification; epics/stories with acceptance tests; implementation readiness review. Architecture decisions must trace back to FR/NFR and domain invariants. No implementation or proof of performance is claimed.
+
+## 16. Approved cross-cutting requirements (traceability supplement)
+
+| Existing requirement | Accepted ADR constraints |
+|---|---|
+| FR-001–006,017–018 | Immutable graph, React/bpmn-js, incremental FEEL, mappings and isolated scopes (007/008/015/024/025/034). |
+| FR-012–016,024 | Long polling, leases, explicit failure retry accounting, exponential backoff+jitter, ThrowError exact/catch-all and uncaught incident (005/021/023). |
+| FR-019–023 | Strict correlation, persistent TTL/dedup, persistent timers, overdue recovery and commit-order races (011/012/022). |
+| FR-027–032 | Async PostgreSQL CQRS, controlled interventions and audit (010/025/034). |
+| FR-033–036, NFR-003/012/014/019 | Shared schema, composite keys, RLS, external identity/internal RBAC+scoping, legal hold, retention, hierarchical quotas, Token Bucket, WRR and adaptive backpressure (006/026–028). |
+| FR-038–041, NFR-009/016/017/020 | OCI/Compose/GHCR, independent migrations, PostgreSQL+IdP, logical and physical/PITR backup, full restore, REST/gRPC/SDK, versioned semantics/events, stop-and-upgrade (017/029/033/034). |
+| NFR-001/002/005–008/010–011, FR-042 | Event Sourcing, durable ACK, execution lanes+optimistic concurrency, logical partitioning, empirical performance and public reproducible benchmarks (002–004/014/030–032). |
+
+Release policy ADR-035: Alpha/Beta/RC/GA; behavioral and invariant tests, non-waivable security/integrity/durability gates, >=24h soak, external beta, weighted scorecard and explicit PO approval. Exact thresholds pending. No implementation authorized.
