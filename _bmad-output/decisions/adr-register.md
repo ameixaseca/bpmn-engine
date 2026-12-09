@@ -1,209 +1,43 @@
 # Architecture Decision Register
 
-Status: Pending Approval. No option is selected. Strategic constraints already approved in Domain Research remain binding. Technical Research recommendations are not approvals.
-
-## ADR-001 — Runtime
-
-Status: Pending Approval
-
-Options: .NET 10 LTS; outra versão .NET suportada.
-
-Evaluation criteria: Support lifecycle, dependencies, deployment and benchmark compatibility.
-
-Evidence required: compare alternatives against PRD and domain invariants; document tradeoffs and relevant POC results where necessary.
-
-Decision: TBD — Product Owner approval required.
-
-## ADR-002 — Persistence
-
-Status: Pending Approval
-
-Options: Transactional current state; hybrid state+journal; event sourcing; command log.
-
-Evaluation criteria: Atomicity, recovery, write amplification, operational complexity.
-
-Evidence required: compare alternatives against PRD and domain invariants; document tradeoffs and relevant POC results where necessary.
-
-Decision: TBD — Product Owner approval required.
-
-## ADR-003 — Concurrency
-
-Status: Pending Approval
-
-Options: Execution lanes; actor model; database-controlled concurrency.
-
-Evaluation criteria: Instance serialization, fairness, contention, recovery.
-
-Evidence required: compare alternatives against PRD and domain invariants; document tradeoffs and relevant POC results where necessary.
-
-Decision: TBD — Product Owner approval required.
-
-## ADR-004 — Durability
-
-Status: Pending Approval
-
-Options: Synchronous commit acknowledgment; durable asynchronous acceptance; combined contracts.
-
-Evaluation criteria: Failure model, duplicate commands, ACK semantics.
-
-Evidence required: compare alternatives against PRD and domain invariants; document tradeoffs and relevant POC results where necessary.
-
-Decision: TBD — Product Owner approval required.
-
-## ADR-005 — Job delivery
-
-Status: Pending Approval
-
-Options: At-least-once with leases; explicit acknowledgment alternatives.
-
-Evaluation criteria: Stale activation fencing, retries, external idempotency.
-
-Evidence required: compare alternatives against PRD and domain invariants; document tradeoffs and relevant POC results where necessary.
-
-Decision: TBD — Product Owner approval required.
-
-## ADR-006 — Tenant storage
-
-Status: Pending Approval
-
-Options: Shared schema; schema per tenant; database per tenant.
-
-Evaluation criteria: Isolation, cost, migrations, noisy neighbors.
-
-Evidence required: compare alternatives against PRD and domain invariants; document tradeoffs and relevant POC results where necessary.
-
-Decision: TBD — Product Owner approval required.
-
-## ADR-007 — Expressions
-
-Status: Pending Approval
-
-Options: FEEL subset; restricted custom DSL; existing safe evaluator.
-
-Evaluation criteria: BPMN interoperability, determinism, security.
-
-Evidence required: compare alternatives against PRD and domain invariants; document tradeoffs and relevant POC results where necessary.
-
-Decision: TBD — Product Owner approval required.
-
-## ADR-008 — BPMN representation
-
-Status: Pending Approval
-
-Options: Compiled immutable graph; interpreted XML; intermediate representation.
-
-Evaluation criteria: Validation, performance, version compatibility.
-
-Evidence required: compare alternatives against PRD and domain invariants; document tradeoffs and relevant POC results where necessary.
-
-Decision: TBD — Product Owner approval required.
-
-## ADR-009 — Protocols
-
-Status: Pending Approval
-
-Options: REST; gRPC; REST plus gRPC.
-
-Evaluation criteria: Worker throughput, interoperability, operational complexity.
-
-Evidence required: compare alternatives against PRD and domain invariants; document tradeoffs and relevant POC results where necessary.
-
-Decision: TBD — Product Owner approval required.
-
-## ADR-010 — Operational read model
-
-Status: Pending Approval
-
-Options: Shared transactional queries; asynchronous projections; separate read store.
-
-Evaluation criteria: Freshness, isolation, retention, cost.
-
-Evidence required: compare alternatives against PRD and domain invariants; document tradeoffs and relevant POC results where necessary.
-
-Decision: TBD — Product Owner approval required.
-
-## ADR-011 — Timers
-
-Status: Pending Approval
-
-Options: Indexed persistent polling; durable scheduler; hybrid scheduling.
-
-Evaluation criteria: Recovery, timer lag, recurrence and race handling.
-
-Evidence required: compare alternatives against PRD and domain invariants; document tradeoffs and relevant POC results where necessary.
-
-Decision: TBD — Product Owner approval required.
-
-## ADR-012 — Messages
-
-Status: Pending Approval
-
-Options: Persistent TTL buffer; subscription-only correlation; configurable policy.
-
-Evaluation criteria: Early arrival, deduplication, cardinality, version selection.
-
-Evidence required: compare alternatives against PRD and domain invariants; document tradeoffs and relevant POC results where necessary.
-
-Decision: TBD — Product Owner approval required.
-
-## ADR-013 — License
-
-Status: Pending Approval
-
-Options: Apache 2.0; MIT; AGPL 3.0.
-
-Evaluation criteria: Adoption, patent grant, reciprocity, dependency compatibility.
-
-Evidence required: compare alternatives against PRD and domain invariants; document tradeoffs and relevant POC results where necessary.
-
-Decision: TBD — Product Owner approval required.
-
-## ADR-014 — Distribution
-
-Status: Pending Approval
-
-Options: Single active node with future partitioning; alternative migration strategies.
-
-Evaluation criteria: Approved single-node constraint; future fencing, routing and failover.
-
-Evidence required: compare alternatives against PRD and domain invariants; document tradeoffs and relevant POC results where necessary.
-
-Decision: TBD — Product Owner approval required.
-
-## ADR-015 — Modeler
-
-Status: Pending Approval
-
-Options: bpmn-js; custom editor; alternative BPMN library.
-
-Evaluation criteria: License, accessibility, fidelity, maintenance.
-
-Evidence required: compare alternatives against PRD and domain invariants; document tradeoffs and relevant POC results where necessary.
-
-Decision: TBD — Product Owner approval required.
-
-## ADR-016 — Database
-
-Status: Pending Approval
-
-Options: PostgreSQL; SQL Server; other transactional storage.
-
-Evaluation criteria: Durability, locking, licensing, throughput.
-
-Evidence required: compare alternatives against PRD and domain invariants; document tradeoffs and relevant POC results where necessary.
-
-Decision: TBD — Product Owner approval required.
-
-## ADR-017 — Deployment
-
-Status: Pending Approval
-
-Options: Docker Compose; native packages; Kubernetes optional.
-
-Evaluation criteria: Installation simplicity, support, operational burden.
-
-Evidence required: compare alternatives against PRD and domain invariants; document tradeoffs and relevant POC results where necessary.
-
-Decision: TBD — Product Owner approval required.
-
-No implementation is authorized. Individual ADRs may be expanded after review; this register is not a set of accepted decisions.
+Status: 35/35 accepted — 2026-12-09. Strategic round closed. Individual ADRs are authoritative; later accepted decisions resolve earlier pending references. Detailed consequences and experimental hypotheses are not automatically approved.
+
+| Decision | ADR | Status |
+|---|---|---|
+| 1/35 | [ADR-013-license](ADR-013-license.md) | Accepted |
+| 2/35 | [ADR-018-governance](ADR-018-governance.md) | Accepted |
+| 3/35 | [ADR-019-commercial-strategy](ADR-019-commercial-strategy.md) | Accepted |
+| 4/35 | [ADR-001-runtime](ADR-001-runtime.md) | Accepted |
+| 5/35 | [ADR-020-modular-architecture](ADR-020-modular-architecture.md) | Accepted |
+| 6/35 | [ADR-002-persistence](ADR-002-persistence.md) | Accepted |
+| 7/35 | [ADR-016-database](ADR-016-database.md) | Accepted |
+| 8/35 | [ADR-003-concurrency](ADR-003-concurrency.md) | Accepted |
+| 9/35 | [ADR-004-durability](ADR-004-durability.md) | Accepted |
+| 10/35 | [ADR-009-protocols](ADR-009-protocols.md) | Accepted |
+| 11/35 | [ADR-008-bpmn-representation](ADR-008-bpmn-representation.md) | Accepted |
+| 12/35 | [ADR-007-expressions](ADR-007-expressions.md) | Accepted |
+| 13/35 | [ADR-015-modeler](ADR-015-modeler.md) | Accepted |
+| 14/35 | [ADR-010-read-model](ADR-010-read-model.md) | Accepted |
+| 15/35 | [ADR-014-distribution](ADR-014-distribution.md) | Accepted |
+| 16/35 | [ADR-005-jobs](ADR-005-jobs.md) | Accepted |
+| 17/35 | [ADR-021-retries](ADR-021-retries.md) | Accepted |
+| 18/35 | [ADR-012-messages](ADR-012-messages.md) | Accepted |
+| 19/35 | [ADR-022-message-buffering](ADR-022-message-buffering.md) | Accepted |
+| 20/35 | [ADR-011-timers](ADR-011-timers.md) | Accepted |
+| 21/35 | [ADR-023-bpmn-errors](ADR-023-bpmn-errors.md) | Accepted |
+| 22/35 | [ADR-024-variable-scopes](ADR-024-variable-scopes.md) | Accepted |
+| 23/35 | [ADR-025-variable-conflicts](ADR-025-variable-conflicts.md) | Accepted |
+| 24/35 | [ADR-006-tenant-storage](ADR-006-tenant-storage.md) | Accepted |
+| 25/35 | [ADR-026-authentication-authorization](ADR-026-authentication-authorization.md) | Accepted |
+| 26/35 | [ADR-027-data-retention](ADR-027-data-retention.md) | Accepted |
+| 27/35 | [ADR-028-tenant-quotas](ADR-028-tenant-quotas.md) | Accepted |
+| 28/35 | [ADR-017-deployment](ADR-017-deployment.md) | Accepted |
+| 29/35 | [ADR-029-backup-recovery](ADR-029-backup-recovery.md) | Accepted |
+| 30/35 | [ADR-030-performance-targets](ADR-030-performance-targets.md) | Accepted |
+| 31/35 | [ADR-031-benchmark-strategy](ADR-031-benchmark-strategy.md) | Accepted |
+| 32/35 | [ADR-032-proof-of-concept-strategy](ADR-032-proof-of-concept-strategy.md) | Accepted |
+| 33/35 | [ADR-033-versioning-compatibility](ADR-033-versioning-compatibility.md) | Accepted |
+| 34/35 | [ADR-034-mvp-scope](ADR-034-mvp-scope.md) | Accepted |
+| 35/35 | [ADR-035-release-criteria](ADR-035-release-criteria.md) | Accepted |
+
+See [open decisions](../planning-artifacts/open-decisions.md) for unresolved details. No implementation or experiment authorized.
